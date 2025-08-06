@@ -1,6 +1,6 @@
 # Include the root `terragrunt.hcl`
 include "root" {
-path = find_in_parent_folders("root.hcl")
+  path = find_in_parent_folders("root.hcl")
 }
 
 terraform {
@@ -9,10 +9,6 @@ terraform {
 
 locals {
   environment_vars  = read_terragrunt_config(find_in_parent_folders("env.hcl"))
-  env               = local.environment_vars.locals.environment
-  general_name      = local.environment_vars.locals.general_name
-  mock_commands     = local.environment_vars.locals.mock_commands
-  region            = local.environment_vars.locals.aws_region
   vpc               = local.environment_vars.locals.vpc
 }
 

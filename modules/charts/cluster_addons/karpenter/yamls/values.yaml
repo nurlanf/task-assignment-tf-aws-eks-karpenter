@@ -1,0 +1,11 @@
+replicas: ${replica_count}
+fullnameOverride: ${release_name}
+
+settings:
+  clusterName: ${cluster_name}
+  clusterEndpoint: ${cluster_endpoint}
+  interruptionQueue: ${karpenter_queue_name}
+
+serviceAccount:
+  create: true
+  name: ${sa_name}
