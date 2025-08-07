@@ -1,0 +1,19 @@
+apiVersion: karpenter.k8s.aws/v1
+kind: EC2NodeClass
+metadata:
+  name: karpenter
+spec:
+  instanceProfile: ${instance_profile}
+  amiFamily: AL2023
+  amiSelectorTerms:
+    - id: ami-00d988123f0decd16 # aws ssm get-parameter --name /aws/service/eks/optimized-ami/1.33/amazon-linux-2023/x86_64/standard/recommended/image_id --query "Parameter.Value" --output text
+  subnetSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: ${cluster_name}
+        facing: private
+  securityGroupSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: ${cluster_name}
+  tags:
+    Name: ${cluster_name}-karpenter-node
+    karpenter.sh/discovery: ${cluster_name}
