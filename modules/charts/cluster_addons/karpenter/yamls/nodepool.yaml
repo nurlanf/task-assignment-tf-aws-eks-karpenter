@@ -27,7 +27,7 @@ spec:
           values: ["2"]
         - key: "karpenter.sh/capacity-type"
           operator: In
-          values: ["spot"]
+          values: ["spot", "on-demand"]
         - key: "kubernetes.io/arch"
           operator: In
           values: ["amd64", "arm64"]
