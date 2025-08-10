@@ -23,6 +23,8 @@ locals {
     private_subnet_tags = {
       "Name"                            = "${local.environment}-private-eks",
       "kubernetes.io/role/internal-elb" = "1",
+      "karpenter.sh/discovery"          = "${local.environment}-eks",
+      "facing"                          = "private",
     }
     public_subnet_tags = {
       "Name"                   = "${local.environment}-public-eks",
@@ -62,7 +64,7 @@ locals {
       }
       
       vpc-cni = {
-        addon_version = "v1.19.6-eksbuild.7"
+        addon_version = "v1.20.0-eksbuild.1"
       }
       
       metrics-server = {
@@ -116,7 +118,7 @@ locals {
     access_entries = {
       admin_sso = {
         kubernetes_groups = []
-        principal_arn     = "arn:aws:iam::${local.account_id}:role/admin_sso"
+        principal_arn     = "arn:aws:iam::${local.aws_account_id}:role/admin_sso"
         policy_associations = {
           read_write = {
             policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"

@@ -4,7 +4,7 @@ locals {
   account_name  = local.environment_vars.locals.account_name
   account_id    = local.environment_vars.locals.aws_account_id
   aws_region    = local.environment_vars.locals.aws_region
-  aws_profile   = local.environment_vars.locals.aws_region
+  aws_profile   = local.environment_vars.locals.aws_profile
   environment   = local.environment_vars.locals.environment
   mock_commands = ["init", "plan", "validate"]
 
